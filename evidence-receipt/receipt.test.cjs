@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 const archived = fs.readFileSync('rows.tsv', 'utf8').trim().split('\n').slice(1).map(x=>x.split('\t'));
 const page = fs.readFileSync('index.html', 'utf8');
-const attrs = [...page.matchAll(/<tr data-count="([^"]+)" data-distance="([^"]+)" data-archived="([^"]+)">/g)];
+const attrs = [...page.matchAll(/<tr data-id="[^"]+" data-count="([^"]+)" data-distance="([^"]+)" data-archived="([^"]+)">/g)];
 test('generated page matches every row in the archived TSV', () => {
   assert.equal(attrs.length, 10);
   assert.deepEqual(attrs.map(m => m.slice(1).map(Number)), archived.map(f => f.slice(3).map(Number)));

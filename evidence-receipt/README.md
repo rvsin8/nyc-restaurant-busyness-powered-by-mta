@@ -11,3 +11,7 @@ node --test receipt.test.cjs
 ```
 
 The generator verifies that all ten saved scores match the printed ridership and distance under the notebook's formula within 0.000001. The original notebook, figures and default branch are unchanged. Both the original station-label truncation and the README/notebook vendor discrepancy are carried as limitations, not resolved by assumption.
+
+The **Turnstile Test** lets you pick any two saved rows. The two presets demonstrate a real reversal (Guantanamera uses the larger archived station sum, but Chelsea Ristorante Italiano has the higher proxy) and a matched station pair where the formula differs only through distance. A revealed comparison can be deep-linked with its URL fragment or printed without the rest of the page. The comparison uses no new data, analytics, or network calls.
+
+Run both test suites with `node --test receipt.test.cjs compare.test.cjs`. They exercise all 90 ordered selections, both presets, printed-state handling, and fallback/conflict states. They do not test a real browser’s CSS or page printing.

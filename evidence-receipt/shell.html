@@ -4,14 +4,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dinner by the stop · Evidence receipt</title>
 <style>{{CSS}}</style>
-<header><p class="kicker">NYC transit notebook / Evidence receipt</p><h1>Dinner by<br>the stop?</h1><p>A subway count and the distance to a restaurant can make a useful score. They can't tell you whether there's a line outside.</p></header>
+<header><p class="kicker">NYC transit notebook / Evidence receipt</p><h1>Dinner by<br>the stop?</h1><p>A bigger subway count doesn’t always give the higher restaurant score. Put two archived rows head-to-head, then inspect what made one land above the other.</p></header>
 <main>
+<section id="compare" class="compare" aria-labelledby="compare-head" hidden>
+ <p class="kicker">01 / Run a two-row audit</p>
+ <h2 id="compare-head">The turnstile test</h2>
+ <p>Choose two restaurants from the saved notebook. Start with a pair whose ridership and formula ranks disagree, or hold the station fixed.</p>
+ <div class="presets" aria-label="Example comparisons"><button type="button" id="opposing">Bigger station, lower score</button><button type="button" id="matched">Same station, different distances</button></div>
+ <form id="comparison-form">
+  <div class="pair"><label>Restaurant A<select id="restaurant-a">{{OPTIONS_A}}</select></label><label>Restaurant B<select id="restaurant-b">{{OPTIONS_B}}</select></label></div>
+  <div class="reveal"><button type="submit">Trace the difference</button><p id="compare-error" role="status"></p></div>
+ </form>
+ <section id="comparison-result" class="result" tabindex="-1" aria-labelledby="comparison-headline" hidden>
+  <p class="kicker">Comparison receipt / Saved outputs</p>
+  <h3 id="comparison-headline"></h3>
+  <p id="pair-context"></p>
+  <div class="pair pair-output">
+   <article class="slip"><h4 id="a-name"></h4><p id="a-station" class="slip_station"></p><dl><dt>Station sum</dt><dd id="a-count"></dd><dt>Distance (m)</dt><dd id="a-distance"></dd><dt>Archived proxy</dt><dd id="a-proxy"></dd></dl><p class="math" id="a-math"></p></article>
+   <article class="slip"><h4 id="b-name"></h4><p id="b-station" class="slip_station"></p><dl><dt>Station sum</dt><dd id="b-count"></dd><dt>Distance (m)</dt><dd id="b-distance"></dd><dt>Archived proxy</dt><dd id="b-proxy"></dd></dl><p class="math" id="b-math"></p></article>
+  </div>
+  <p id="pair-explain"></p>
+  <p class="print-source">Source: two rows of the saved notebook display. These are proxy scores, not observed wait times. Coverage and raw source CSVs are not verified.</p>
+  <button id="print-comparison" type="button">Print this comparison</button>
+ </section>
+</section>
 <section class="ticket" aria-labelledby="score-title">
-<p class="kicker">01 / Read the receipt</p><h2 id="score-title">What went into the score</h2>
+<p class="kicker">02 / Read the method</p><h2 id="score-title">What went into the score</h2>
 <dl><div><dt>Archived input</dt><dd>Ridership summed over the station rows loaded by the notebook. Not a current crowd estimate and not a verified full-period station total.</dd></div><div><dt>Calculated input</dt><dd>Straight-line distance to the nearest listed station complex. Not walking distance.</dd></div><div><dt>Calculated output</dt><dd>Archived station sum ÷ (distance in meters + 50). The regression was scored against this calculated target, not against observed restaurant traffic.</dd></div><div><dt>Not in the dataset</dt><dd>Walk-in demand, reservations and wait times. No ground-truth restaurant busyness is shown.</dd></div></dl>
 </section>
 <section class="receipt" aria-labelledby="rows-title">
-<p class="kicker">02 / Open the ledger</p><h2 id="rows-title">Ten archived rows</h2>
+<p class="kicker">03 / Open the ledger</p><h2 id="rows-title">Ten archived rows</h2>
 <p>These were the ten highest scores printed by the notebook. Reorder <em>these rows only</em> to see how the station signal and distance tell different stories.</p>
 <div id="controls" hidden><label for="order">Order this sample by</label> <select id="order" aria-controls="rows"><option value="proxy">Archived proxy, high first</option><option value="count">Station sum, high first</option><option value="distance">Distance, near first</option></select><p id="change" aria-live="polite" class="sr"></p></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Scrollable evidence table"><table id="rows">
@@ -23,4 +45,5 @@
 <aside><h2>Read the source</h2><p>The surviving notebook loads a Google Maps restaurant CSV; the repository README mentions Yelp. The source CSVs are not in the repo. The ten rows above come from the saved table output, with one long station name truncated in the original display.</p><a href="https://github.com/rvsin8/nyc-restaurant-busyness-powered-by-mta/blob/bcf993b75b87d1204a898c00dd3354ee0f5d0f21/notebooks/analysis.ipynb">Inspect the archived notebook</a></aside>
 </main>
 <script>{{JS}}</script>
+<script>{{COMPARE_JS}}</script>
 </html>

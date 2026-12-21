@@ -38,19 +38,21 @@ int main() {
     std::ostringstream rows;
     rows << std::setprecision(15);
     std::set<std::string> ids;
+    std::ostringstream options;
     double last = INFINITY;
     while (std::getline(data, line)) {
       std::istringstream fields(line);
       std::vector<std::string> f;
       std::string part;
       while (std::getline(fields, part, '\t')) f.push_back(part);
-      if (f.size() != 6 || !ids.insert(f[0]).second) throw std::runtime_error("Invalid or repeated row");
+      if (f.size() != 6 || f[0].empty() || f[0].find_first_not_of("0123456789") != std::string::npos || !ids.insert(f[0]).second) throw std::runtime_error("Invalid or repeated row");
       const double count = std::stod(f[3]), meters = std::stod(f[4]), score = std::stod(f[5]);
       if (!std::isfinite(count) || !std::isfinite(meters) || !std::isfinite(score) ||
           count < 0 || meters < 0 || score > last || std::abs(count / (meters + 50) - score) > 0.000001)
         throw std::runtime_error("Archived row does not reproduce the notebook formula");
       last = score;
-      rows << "<tr data-count=\"" << count << "\" data-distance=\"" << meters
+      options << "<option value=\"" << f[0] << "\">" << esc(f[1]) << "</option>\n";
+      rows << "<tr data-id=\"" << f[0] << "\" data-count=\"" << count << "\" data-distance=\"" << meters
            << "\" data-archived=\"" << std::fixed << std::setprecision(6) << score << "\">"
            << "<th scope=\"row\">" << esc(f[1]) << "<small>" << esc(f[2]) << "</small></th>"
            << "<td>" << std::setprecision(0) << count << "</td><td>" << std::setprecision(2) << meters
@@ -62,6 +64,9 @@ int main() {
     auto html = file("shell.html");
     replace(html, "{{CSS}}", file("receipt.css"));
     replace(html, "{{ROWS}}", rows.str());
+    replace(html, "{{OPTIONS_A}}", options.str());
+    replace(html, "{{OPTIONS_B}}", options.str());
+    replace(html, "{{COMPARE_JS}}", file("compare.js"));
     replace(html, "{{JS}}", file("receipt.js"));
     std::ofstream out("index.html", std::ios::binary);
     out << html;
