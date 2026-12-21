@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinner by the stop · Evidence receipt</title>
+<style>{{CSS}}</style>
+<header><p class="kicker">NYC transit notebook / Evidence receipt</p><h1>Dinner by<br>the stop?</h1><p>A subway count and the distance to a restaurant can make a useful score. They can't tell you whether there's a line outside.</p></header>
+<main>
+<section class="ticket" aria-labelledby="score-title">
+<p class="kicker">01 / Read the receipt</p><h2 id="score-title">What went into the score</h2>
+<dl><div><dt>Archived input</dt><dd>Ridership summed over the station rows loaded by the notebook. Not a current crowd estimate and not a verified full-period station total.</dd></div><div><dt>Calculated input</dt><dd>Straight-line distance to the nearest listed station complex. Not walking distance.</dd></div><div><dt>Calculated output</dt><dd>Archived station sum ÷ (distance in meters + 50). The regression was scored against this calculated target, not against observed restaurant traffic.</dd></div><div><dt>Not in the dataset</dt><dd>Walk-in demand, reservations and wait times. No ground-truth restaurant busyness is shown.</dd></div></dl>
+</section>
+<section class="receipt" aria-labelledby="rows-title">
+<p class="kicker">02 / Open the ledger</p><h2 id="rows-title">Ten archived rows</h2>
+<p>These were the ten highest scores printed by the notebook. Reorder <em>these rows only</em> to see how the station signal and distance tell different stories.</p>
+<div id="controls" hidden><label for="order">Order this sample by</label> <select id="order" aria-controls="rows"><option value="proxy">Archived proxy, high first</option><option value="count">Station sum, high first</option><option value="distance">Distance, near first</option></select><p id="change" aria-live="polite" class="sr"></p></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable evidence table"><table id="rows">
+<caption>Saved notebook values, not live restaurant or station conditions.</caption>
+<thead><tr><th scope="col">Restaurant / nearest station</th><th scope="col">Station sum</th><th scope="col">Distance (m)</th><th scope="col">Proxy</th></tr></thead>
+<tbody>{{ROWS}}</tbody>
+</table></div>
+</section>
+<aside><h2>Read the source</h2><p>The surviving notebook loads a Google Maps restaurant CSV; the repository README mentions Yelp. The source CSVs are not in the repo. The ten rows above come from the saved table output, with one long station name truncated in the original display.</p><a href="https://github.com/rvsin8/nyc-restaurant-busyness-powered-by-mta/blob/bcf993b75b87d1204a898c00dd3354ee0f5d0f21/notebooks/analysis.ipynb">Inspect the archived notebook</a></aside>
+</main>
+<script>{{JS}}</script>
+</html>

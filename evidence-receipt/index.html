@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinner by the stop · Evidence receipt</title>
+<style>:root{color-scheme:light;--ink:#18241e;--paper:#fffdf4;--front:#f9e482;--green:#1d654a;font:16px/1.6 system-ui,sans-serif;color:var(--ink);background:#f2ecdc}*{box-sizing:border-box}body{margin:0}header,main{padding:clamp(1.15rem,5vw,4rem);max-width:70rem;margin:auto}header{margin-top:1rem;background:var(--front);border-bottom:5px solid var(--ink)}header h1{font:1000 clamp(3.1rem,9vw,7.2rem)/.94 system-ui;margin:.24em 0;letter-spacing:-.075em}header>p:last-child{font-size:1.15rem;max-width:35rem}h2{margin:.2em 0;font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.15;letter-spacing:-.035em}.kicker{letter-spacing:.1em;font-size:.82rem;font-weight:750;color:#294235}.ticket,.receipt,aside{background:var(--paper);border:1px solid #c6bd9d;padding:clamp(1rem,3vw,2.2rem);margin-bottom:1.25rem}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}dl div{border-top:2px solid var(--green);padding:.5rem 0}dt{font-weight:750}dd{margin:0}table{border-collapse:collapse;width:100%;min-width:30rem;text-align:left}caption{text-align:left;font-size:.9rem;padding:.8rem 0;color:#304139}th,td{border-top:1px dashed #a49b7c;padding:.65rem .65rem}td{text-align:right;font-variant-numeric:tabular-nums}thead th:not(:first-child){text-align:right}th small{display:block;font-weight:400;line-height:1.35}.proxy{font-weight:750;border-left:2px solid var(--green);background:#e6efe3}.scroll{overflow:auto;max-width:100%}a{color:#164832}select{font:inherit;box-sizing:border-box;padding:.4rem;background:#f7f5e8;max-width:100%;color:inherit}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}:focus-visible{outline:3px solid #ad4317;outline-offset:3px}@media(max-width:35rem){dl{grid-template-columns:1fr}header{margin-top:0}}
+</style>
+<header><p class="kicker">NYC transit notebook / Evidence receipt</p><h1>Dinner by<br>the stop?</h1><p>A subway count and the distance to a restaurant can make a useful score. They can't tell you whether there's a line outside.</p></header>
+<main>
+<section class="ticket" aria-labelledby="score-title">
+<p class="kicker">01 / Read the receipt</p><h2 id="score-title">What went into the score</h2>
+<dl><div><dt>Archived input</dt><dd>Ridership summed over the station rows loaded by the notebook. Not a current crowd estimate and not a verified full-period station total.</dd></div><div><dt>Calculated input</dt><dd>Straight-line distance to the nearest listed station complex. Not walking distance.</dd></div><div><dt>Calculated output</dt><dd>Archived station sum ÷ (distance in meters + 50). The regression was scored against this calculated target, not against observed restaurant traffic.</dd></div><div><dt>Not in the dataset</dt><dd>Walk-in demand, reservations and wait times. No ground-truth restaurant busyness is shown.</dd></div></dl>
+</section>
+<section class="receipt" aria-labelledby="rows-title">
+<p class="kicker">02 / Open the ledger</p><h2 id="rows-title">Ten archived rows</h2>
+<p>These were the ten highest scores printed by the notebook. Reorder <em>these rows only</em> to see how the station signal and distance tell different stories.</p>
+<div id="controls" hidden><label for="order">Order this sample by</label> <select id="order" aria-controls="rows"><option value="proxy">Archived proxy, high first</option><option value="count">Station sum, high first</option><option value="distance">Distance, near first</option></select><p id="change" aria-live="polite" class="sr"></p></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable evidence table"><table id="rows">
+<caption>Saved notebook values, not live restaurant or station conditions.</caption>
+<thead><tr><th scope="col">Restaurant / nearest station</th><th scope="col">Station sum</th><th scope="col">Distance (m)</th><th scope="col">Proxy</th></tr></thead>
+<tbody><tr data-count="961" data-distance="28.217803" data-archived="12.286205"><th scope="row">Chelsea Ristorante Italiano<small>14 St (A,C,E)/8 Av (L)</small></th><td>961</td><td>28.22</td><td class="proxy">12.286</td></tr>
+<tr data-count="1189" data-distance="76.890915" data-archived="9.370253"><th scope="row">Family Meal at Blue Hill<small>W 4 St-Wash Sq (A,C,E,B,D,F,M)</small></th><td>1189</td><td>76.89</td><td class="proxy">9.370</td></tr>
+<tr data-count="1694" data-distance="147.538808" data-archived="8.575530"><th scope="row">Oceana<small>47-50 Sts-Rockefeller Ctr (B,D,F,M)</small></th><td>1694</td><td>147.54</td><td class="proxy">8.576</td></tr>
+<tr data-count="1216" data-distance="106.86702" data-archived="7.751789"><th scope="row">Astro<small>57 St (F)</small></th><td>1216</td><td>106.87</td><td class="proxy">7.752</td></tr>
+<tr data-count="427" data-distance="13.491181" data-archived="6.725343"><th scope="row">Clark's Restaurant<small>Clark St (2,3)</small></th><td>427</td><td>13.49</td><td class="proxy">6.725</td></tr>
+<tr data-count="1694" data-distance="237.991999" data-archived="5.882108"><th scope="row">Connolly's<small>47-50 Sts-Rockefeller Ctr (B,D,F,M)</small></th><td>1694</td><td>237.99</td><td class="proxy">5.882</td></tr>
+<tr data-count="961" data-distance="115.2139" data-archived="5.816702"><th scope="row">Som Bo<small>14 St (A,C,E)/8 Av (L)</small></th><td>961</td><td>115.21</td><td class="proxy">5.817</td></tr>
+<tr data-count="573" data-distance="53.153524" data-archived="5.554827"><th scope="row">Benares<small>Chambers St (A,C)/WTC (E)/Park Pl (2,3)/Cortla...</small></th><td>573</td><td>53.15</td><td class="proxy">5.555</td></tr>
+<tr data-count="1750" data-distance="299.138804" data-archived="5.012333"><th scope="row">Guantanamera<small>57 St-7 Av (N,Q,R,W)</small></th><td>1750</td><td>299.14</td><td class="proxy">5.012</td></tr>
+<tr data-count="448" data-distance="52.294789" data-archived="4.379500"><th scope="row">Le Coucou<small>Canal St (J,N,Q,R,W,Z,6)</small></th><td>448</td><td>52.29</td><td class="proxy">4.380</td></tr>
+</tbody>
+</table></div>
+</section>
+<aside><h2>Read the source</h2><p>The surviving notebook loads a Google Maps restaurant CSV; the repository README mentions Yelp. The source CSVs are not in the repo. The ten rows above come from the saved table output, with one long station name truncated in the original display.</p><a href="https://github.com/rvsin8/nyc-restaurant-busyness-powered-by-mta/blob/bcf993b75b87d1204a898c00dd3354ee0f5d0f21/notebooks/analysis.ipynb">Inspect the archived notebook</a></aside>
+</main>
+<script>(() => {
+  const table = document.getElementById('rows');
+  const order = document.getElementById('order');
+  const body = table.tBodies[0];
+  const original = [...body.rows];
+  const keys = {proxy:['archived', -1], count:['count', -1], distance:['distance', 1]};
+  order.addEventListener('change', () => {
+    const [key, direction] = keys[order.value];
+    const rows = [...original].sort((a, b) => direction * (Number(a.dataset[key]) - Number(b.dataset[key])));
+    for (const row of rows) body.append(row);
+    document.getElementById('change').textContent = 'Sample ordered by ' + order.selectedOptions[0].textContent + '.';
+  });
+  document.getElementById('controls').hidden = false;
+})();
+</script>
+</html>
