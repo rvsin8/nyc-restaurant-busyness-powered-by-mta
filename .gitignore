@@ -4,3 +4,10 @@ __pycache__/
 .env
 data/
 
+
+# Locally fetched public source snapshots and computed results
+data/
+outputs/
+.venv/
+__pycache__/
+.ipynb_checkpoints/

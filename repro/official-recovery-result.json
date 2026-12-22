@@ -1,0 +1,93 @@
+{
+  "source_sha256": {
+    "mta": "58b6adf01f241517f705024cbda92dccd46092cc0228dd43e5a7d5748ace7064",
+    "restaurants": "530e194aa55ee48531eb566d420e313488d03b5f629ae75f9ec7ca43ca68d6d6"
+  },
+  "provider_urls": {
+    "mta": "https://data.ny.gov/resource/ak4z-sape.json?%24select=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude%2Csum%28ridership%29+as+total_ridership%2Ccount%28%2A%29+as+month_rows&%24where=month+%3E%3D+%272020-01-01T00%3A00%3A00%27+AND+month+%3C+%272025-01-01T00%3A00%3A00%27+AND+latitude+IS+NOT+NULL+AND+longitude+IS+NOT+NULL&%24group=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude&%24order=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude&%24limit=5000",
+    "restaurants": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=camis%2Cdba%2Cboro%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude%2Cmax%28inspection_date%29+as+latest_inspection&%24where=latitude+IS+NOT+NULL+AND+longitude+IS+NOT+NULL+AND+latitude+%3E%3D+40.49+AND+latitude+%3C%3D+40.92+AND+longitude+%3E%3D+-74.26+AND+longitude+%3C%3D+-73.70+AND+dba+IS+NOT+NULL+AND+camis+IS+NOT+NULL+AND+inspection_date+%3E%3D+%272023-01-01T00%3A00%3A00%27&%24group=camis%2Cdba%2Cboro%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude&%24order=camis%2Clatest_inspection+DESC%2Cdba%2Cboro%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude&%24limit=50000"
+  },
+  "ridership_period": "2020-01 through 2024-12 (as-published monthly estimates; not same-day/live)",
+  "restaurant_selection": "latest inspection row per permit from public rows with inspection date >=2023, retrieved snapshot; not current open-business status",
+  "station_groups": 424,
+  "station_month_rows": 24673,
+  "station_groups_full_60_rows": 276,
+  "total_entries_reported": 4641556887,
+  "restaurants": 26622,
+  "quality": {
+    "source_restaurant_rows": 26622,
+    "ambiguous_latest_permits_excluded": 0
+  },
+  "restaurants_over_1000m": 3653,
+  "restaurants_over_2000m": 2340,
+  "restaurants_matched_partial_month_rows": 5639,
+  "inspection_date_range": [
+    "2023-01-05T00:00:00.000",
+    "2026-12-19T00:00:00.000"
+  ],
+  "assigned_station_groups": 420,
+  "top_stations_by_summed_accessibility_proxy": [
+    {
+      "station_complex_id": "611",
+      "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+      "restaurants": 281,
+      "total_proxy": 170426074.60854158
+    },
+    {
+      "station_complex_id": "610",
+      "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+      "restaurants": 327,
+      "total_proxy": 143583758.7721825
+    },
+    {
+      "station_complex_id": "447",
+      "station_complex": "Flushing-Main St (7)",
+      "restaurants": 1113,
+      "total_proxy": 112734268.45717017
+    },
+    {
+      "station_complex_id": "607",
+      "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+      "restaurants": 232,
+      "total_proxy": 79770101.68080625
+    },
+    {
+      "station_complex_id": "318",
+      "station_complex": "34 St-Penn Station (1,2,3)",
+      "restaurants": 148,
+      "total_proxy": 59612684.53249607
+    },
+    {
+      "station_complex_id": "164",
+      "station_complex": "34 St-Penn Station (A,C,E)",
+      "restaurants": 207,
+      "total_proxy": 55959269.03760738
+    },
+    {
+      "station_complex_id": "612",
+      "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+      "restaurants": 315,
+      "total_proxy": 54358649.61619983
+    },
+    {
+      "station_complex_id": "602",
+      "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+      "restaurants": 151,
+      "total_proxy": 49851950.41891093
+    },
+    {
+      "station_complex_id": "628",
+      "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+      "restaurants": 122,
+      "total_proxy": 48582207.64287134
+    },
+    {
+      "station_complex_id": "609",
+      "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+      "restaurants": 232,
+      "total_proxy": 43547271.64452347
+    }
+  ],
+  "formula": "station's reported entries / (straight-line distance meters + 50). Not restaurant footfall, demand, walk distance, wait time, price, rating or supervised target.",
+  "dataset_status": "official-source rebuild, not historical Kaggle replay"
+}
