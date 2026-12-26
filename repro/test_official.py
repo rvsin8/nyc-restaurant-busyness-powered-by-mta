@@ -81,4 +81,42 @@ class TestSourceChecks(unittest.TestCase):
             with patch("repro.official_data.subprocess.run") as run:
                 with self.assertRaises(FileExistsError):fetch(Path(t))
                 run.assert_not_called()
+    def test_end_to_end_synthetic_snapshot(self):
+        from .official_data import URLS,fetch,analyze,write_outputs
+        from unittest.mock import patch
+        import json,math
+        station=lambda id,lat,entries:dict(station_complex_id=id,station_complex=f"Station {id}",latitude=lat,longitude=-73.98,total_ridership=entries,month_rows=60)
+        permit=lambda id,lat,date="2026-12-19T00:00:00.000":dict(camis=id,dba="Synthetic fixture",boro="Manhattan",latitude=lat,longitude=-73.98,latest_inspection=date)
+        fixtures={"mta":[station("001",40.70,"1000"),station("2",40.80,"2000")],
+                  "restaurants":[permit("10",40.71),permit("10",40.72,"2023-01-01T00:00:00.000"),permit("11",40.79),permit("12",40.71),permit("12",40.79)]}
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);source=root/"source"
+            def download(args,**kwargs):
+                path=Path(args[-1]);path.write_text(json.dumps(fixtures[path.stem]))
+            with patch("repro.official_data.subprocess.run",side_effect=download):fetch(source)
+            result,joined,ranked=analyze(source)
+            self.assertTrue(result["source_receipt_verified"])
+            self.assertEqual(result["quality"],{"source_restaurant_rows":5,"ambiguous_latest_permits_excluded":1})
+            self.assertEqual(list(joined.camis),["10","11"])
+            self.assertEqual(list(joined.station_complex_id),["1","2"])
+            distance=6371000*math.radians(.01)
+            for observed,count in zip(joined.accessibility_proxy,[1000,2000]):
+                self.assertAlmostEqual(observed,count/(distance+50),places=10)
+            self.assertEqual(list(ranked.station_complex_id),["2","1"])
+            summary=json.dumps(result,allow_nan=False)
+            write_outputs(root/"output",summary,joined,ranked)
+            self.assertEqual((root/"output"/"summary.json").read_text(),summary)
+            self.assertEqual(len(list((root/"output").iterdir())),3)
+            with self.assertRaises(FileExistsError):write_outputs(root/"output",summary,joined,ranked)
+            self.assertEqual((root/"output"/"summary.json").read_text(),summary)
+    def test_output_failure_leaves_no_partial_result(self):
+        from .official_data import write_outputs
+        from unittest.mock import Mock
+        import pandas as pd
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t)/"output"
+            broken=Mock();broken.to_csv.side_effect=OSError("simulated write failure")
+            with self.assertRaises(OSError):write_outputs(d,"{}",pd.DataFrame({"a":[1]}),broken)
+            self.assertFalse(d.exists())
+            self.assertEqual(list(Path(t).iterdir()),[])
 if __name__=="__main__":unittest.main()

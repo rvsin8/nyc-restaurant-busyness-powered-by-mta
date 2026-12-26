@@ -150,6 +150,18 @@ def fetch(directory):
         verify_receipt(stage)
         if d.exists() or d.is_symlink():raise FileExistsError(f"Snapshot target appeared during fetch: {d}")
         stage.rename(d)
+def write_outputs(directory,summary,joined,ranked):
+    d=Path(directory)
+    if d.exists() or d.is_symlink():raise FileExistsError(f"Refusing to overwrite output directory {d}; choose new directory")
+    d.parent.mkdir(parents=True,exist_ok=True)
+    with TemporaryDirectory(prefix=".analysis-",dir=d.parent) as temp:
+        stage=Path(temp)/"outputs";stage.mkdir()
+        (stage/"summary.json").write_text(summary,encoding="utf-8")
+        joined.to_csv(stage/"matched_inspection_permits.csv",index=False)
+        ranked.to_csv(stage/"station_proxy.csv",index=False)
+        if d.exists() or d.is_symlink():raise FileExistsError(f"Output target appeared during analysis: {d}")
+        stage.rename(d)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("action",choices=["fetch","analyze"]);p.add_argument("--data-dir",type=Path,required=True);p.add_argument("--output-dir",type=Path);p.add_argument("--allow-unreceipted",action="store_true",help="allow local raw files without provenance receipt; mismatched receipts always fail")
@@ -158,5 +170,5 @@ def main():
     result,j,r=analyze(a.data_dir,require_receipt=not a.allow_unreceipted)
     s=json.dumps(result,indent=2,allow_nan=False)+"\n";print(s)
     if a.output_dir:
-        a.output_dir.mkdir(parents=True,exist_ok=True);(a.output_dir/"summary.json").write_text(s);j.to_csv(a.output_dir/"matched_inspection_permits.csv",index=False);r.to_csv(a.output_dir/"station_proxy.csv",index=False)
+        write_outputs(a.output_dir,s,j,r)
 if __name__=="__main__":main()
