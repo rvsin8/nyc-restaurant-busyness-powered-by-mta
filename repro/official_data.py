@@ -94,8 +94,30 @@ def load(directory):
     n0=len(rest);rest=rest.loc[~rest.camis.isin(ambiguous)].drop_duplicates("camis",keep="first").copy()
     if rest.empty:raise ValueError("No unambiguous restaurant inspections")
     return mta.sort_values("station_complex_id").reset_index(drop=True),rest.sort_values("camis").reset_index(drop=True),{"source_restaurant_rows":n0,"ambiguous_latest_permits_excluded":len(ambiguous)}
-def analyze(directory):
-    d=Path(directory);m,r,quality=load(d)
+def source_hashes(directory):
+    return {name:digest(Path(directory)/(name+".json")) for name in URLS}
+
+def verify_receipt(directory,required=True):
+    path=Path(directory)/"source-receipt.json"
+    actual=source_hashes(directory)
+    if not path.exists():
+        if required:raise FileNotFoundError(f"{path}: missing snapshot receipt")
+        return actual,False
+    receipt=strict_json(path)
+    if not isinstance(receipt,dict) or receipt.get("urls")!=URLS:
+        raise ValueError("snapshot receipt query mismatch")
+    if receipt.get("sha256")!=actual:
+        raise ValueError("snapshot receipt SHA-256 mismatch")
+    try: observed=datetime.fromisoformat(receipt["retrieved_utc"])
+    except (TypeError,KeyError,ValueError):raise ValueError("invalid receipt retrieval timestamp") from None
+    if observed.tzinfo is None or observed.utcoffset()!=timezone.utc.utcoffset(observed):
+        raise ValueError("receipt retrieval timestamp must be UTC")
+    return actual,True
+
+def analyze(directory,*,require_receipt=True):
+    d=Path(directory);hashes,verified=verify_receipt(d,require_receipt)
+    m,r,quality=load(d)
+    if source_hashes(d)!=hashes:raise ValueError("snapshot changed during analysis")
     tree=BallTree(np.radians(m[["latitude","longitude"]].to_numpy()),metric="haversine")
     dist,inds=tree.query(np.radians(r[["latitude","longitude"]].to_numpy()),k=1)
     # Same dimensions/formula as archived notebook; an accessibility proxy only.
@@ -107,7 +129,7 @@ def analyze(directory):
     joined["month_rows"]=m.iloc[inds[:,0]].month_rows.to_numpy()
     joined["accessibility_proxy"]=joined.total_ridership/(joined.distance_m+50)
     ranked=joined.groupby(["station_complex_id","station_complex"],as_index=False).agg(restaurants=("camis","count"),total_proxy=("accessibility_proxy","sum")).sort_values(["total_proxy","station_complex_id"],ascending=[False,True])
-    result={"source_sha256":{k:digest(d/(k+".json")) for k in URLS},"provider_urls":URLS,"ridership_period":"2020-01 through 2024-12 (as-published monthly estimates; not same-day/live)","restaurant_selection":"latest inspection row per permit from public rows with inspection date >=2023, retrieved snapshot; not current open-business status","station_groups":len(m),"station_month_rows":int(m.month_rows.sum()),"station_groups_full_60_rows":int((m.month_rows==60).sum()),"total_entries_reported":int(m.total_ridership.sum()),"restaurants":len(joined),"quality":quality,"restaurants_over_1000m":int((joined.distance_m>1000).sum()),"restaurants_over_2000m":int((joined.distance_m>2000).sum()),"restaurants_matched_partial_month_rows":int((joined.month_rows<60).sum()),"inspection_date_range":[str(joined.latest_inspection.min()),str(joined.latest_inspection.max())],"assigned_station_groups":len(ranked),"top_stations_by_summed_accessibility_proxy":ranked.head(10).to_dict(orient="records"),"formula":"station's reported entries / (straight-line distance meters + 50). Not restaurant footfall, demand, walk distance, wait time, price, rating or supervised target.","dataset_status":"official-source rebuild, not historical Kaggle replay"}
+    result={"source_sha256":hashes,"source_receipt_verified":verified,"provider_urls":URLS,"ridership_period":"2020-01 through 2024-12 (as-published monthly estimates; not same-day/live)","restaurant_selection":"latest inspection row per permit from public rows with inspection date >=2023, retrieved snapshot; not current open-business status","station_groups":len(m),"station_month_rows":int(m.month_rows.sum()),"station_groups_full_60_rows":int((m.month_rows==60).sum()),"total_entries_reported":int(m.total_ridership.sum()),"restaurants":len(joined),"quality":quality,"restaurants_over_1000m":int((joined.distance_m>1000).sum()),"restaurants_over_2000m":int((joined.distance_m>2000).sum()),"restaurants_matched_partial_month_rows":int((joined.month_rows<60).sum()),"inspection_date_range":[str(joined.latest_inspection.min()),str(joined.latest_inspection.max())],"assigned_station_groups":len(ranked),"top_stations_by_summed_accessibility_proxy":ranked.head(10).to_dict(orient="records"),"formula":"station's reported entries / (straight-line distance meters + 50). Not restaurant footfall, demand, walk distance, wait time, price, rating or supervised target.","dataset_status":"official-source rebuild, not historical Kaggle replay"}
     return result,joined,ranked
 def fetch(directory):
     d=Path(directory);d.mkdir(parents=True,exist_ok=True)
@@ -124,10 +146,10 @@ def fetch(directory):
     (d/"source-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=["fetch","analyze"]);p.add_argument("--data-dir",type=Path,required=True);p.add_argument("--output-dir",type=Path)
+    p.add_argument("action",choices=["fetch","analyze"]);p.add_argument("--data-dir",type=Path,required=True);p.add_argument("--output-dir",type=Path);p.add_argument("--allow-unreceipted",action="store_true",help="allow local raw files without provenance receipt; mismatched receipts always fail")
     a=p.parse_args()
     if a.action=="fetch":fetch(a.data_dir);return
-    result,j,r=analyze(a.data_dir)
+    result,j,r=analyze(a.data_dir,require_receipt=not a.allow_unreceipted)
     s=json.dumps(result,indent=2,allow_nan=False)+"\n";print(s)
     if a.output_dir:
         a.output_dir.mkdir(parents=True,exist_ok=True);(a.output_dir/"summary.json").write_text(s);j.to_csv(a.output_dir/"matched_inspection_permits.csv",index=False);r.to_csv(a.output_dir/"station_proxy.csv",index=False)

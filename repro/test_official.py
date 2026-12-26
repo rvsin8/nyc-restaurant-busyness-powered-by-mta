@@ -45,4 +45,20 @@ class TestSourceChecks(unittest.TestCase):
         self.assertEqual(inspection_timestamp("2023-01-01T00:00:00.000").year,2023)
         for value in ("2022-12-31","",None,"NaT","2023-01-01T00:00:00+00:00"):
             with self.subTest(value=value),self.assertRaises(ValueError):inspection_timestamp(value)
+    def test_snapshot_receipt(self):
+        from .official_data import URLS,source_hashes,verify_receipt
+        import json
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t)
+            for name in URLS:(d/(name+".json")).write_text("[{}]")
+            with self.assertRaises(FileNotFoundError):verify_receipt(d)
+            self.assertFalse(verify_receipt(d,required=False)[1])
+            receipt={"urls":URLS,"sha256":source_hashes(d),"retrieved_utc":"2026-12-26T11:00:00+00:00"}
+            (d/"source-receipt.json").write_text(json.dumps(receipt))
+            self.assertTrue(verify_receipt(d)[1])
+            (d/"mta.json").write_text("[{},{}]")
+            with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"):verify_receipt(d,required=False)
+            receipt["sha256"]=source_hashes(d);receipt["urls"]={}
+            (d/"source-receipt.json").write_text(json.dumps(receipt))
+            with self.assertRaisesRegex(ValueError,"query mismatch"):verify_receipt(d)
 if __name__=="__main__":unittest.main()
