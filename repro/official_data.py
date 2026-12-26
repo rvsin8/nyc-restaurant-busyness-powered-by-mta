@@ -11,15 +11,36 @@ MTA_QUERY={'$select':'station_complex_id,station_complex,latitude,longitude,sum(
 RESTAURANT_QUERY={'$select':'camis,dba,boro,zipcode,cuisine_description,latitude,longitude,max(inspection_date) as latest_inspection','$where':"latitude IS NOT NULL AND longitude IS NOT NULL AND latitude >= 40.49 AND latitude <= 40.92 AND longitude >= -74.26 AND longitude <= -73.70 AND dba IS NOT NULL AND camis IS NOT NULL AND inspection_date >= '2023-01-01T00:00:00'",'$group':'camis,dba,boro,zipcode,cuisine_description,latitude,longitude','$order':'camis,latest_inspection DESC,dba,boro,zipcode,cuisine_description,latitude,longitude','$limit':50000}
 URLS={"mta":MTA+"?"+urllib.parse.urlencode(MTA_QUERY),"restaurants":DOHMH+"?"+urllib.parse.urlencode(RESTAURANT_QUERY)}
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-def read_array(path,limit):
-    d=json.loads(Path(path).read_text())
+def unique_object(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:raise ValueError(f"duplicate JSON key: {key}")
+        result[key]=value
+    return result
+
+def reject_constant(value):
+    raise ValueError(f"nonstandard JSON constant: {value}")
+
+def strict_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"),object_pairs_hook=unique_object,parse_constant=reject_constant)
+
+def read_array(path,limit,required=()):
+    d=strict_json(path)
     if not isinstance(d,list) or not d or len(d)>=limit or not all(isinstance(r,dict) for r in d):
         raise ValueError(f"{path}: invalid/empty/truncated API response")
+    for i,row in enumerate(d):
+        missing=[key for key in required if key not in row or row[key] is None]
+        if missing:raise ValueError(f"{path}: row {i+1} missing required fields: {', '.join(sorted(missing))}")
     return pd.DataFrame(d)
+MTA_REQUIRED=set(MTA_QUERY["$group"].split(","))|{"total_ridership","month_rows"}
+RESTAURANT_REQUIRED={"camis","dba","boro","latitude","longitude","latest_inspection"}
+
 def load(directory):
     d=Path(directory)
-    mta=read_array(d/"mta.json",MTA_QUERY["$limit"])
-    rest=read_array(d/"restaurants.json",RESTAURANT_QUERY["$limit"])
+    mta=read_array(d/"mta.json",MTA_QUERY["$limit"],MTA_REQUIRED)
+    rest=read_array(d/"restaurants.json",RESTAURANT_QUERY["$limit"],RESTAURANT_REQUIRED)
+    # Optional provider fields may be omitted when null; never manufacture values.
+    rest=rest.reindex(columns=list(dict.fromkeys([*rest.columns,"zipcode","cuisine_description"])))
     for frame,req in ((mta,set(MTA_QUERY["$group"].split(","))|{"total_ridership","month_rows"}),(rest,set(RESTAURANT_QUERY["$group"].split(","))|{"latest_inspection"})):
         if not req<=set(frame.columns):raise ValueError("Missing source columns: "+str(sorted(req-set(frame.columns))))
         for col in ("latitude","longitude"):
