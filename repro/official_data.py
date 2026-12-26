@@ -3,6 +3,7 @@ import argparse,hashlib,json,math,subprocess,urllib.parse
 from datetime import datetime,timezone
 from decimal import Decimal, InvalidOperation
 import re
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -132,18 +133,23 @@ def analyze(directory,*,require_receipt=True):
     result={"source_sha256":hashes,"source_receipt_verified":verified,"provider_urls":URLS,"ridership_period":"2020-01 through 2024-12 (as-published monthly estimates; not same-day/live)","restaurant_selection":"latest inspection row per permit from public rows with inspection date >=2023, retrieved snapshot; not current open-business status","station_groups":len(m),"station_month_rows":int(m.month_rows.sum()),"station_groups_full_60_rows":int((m.month_rows==60).sum()),"total_entries_reported":int(m.total_ridership.sum()),"restaurants":len(joined),"quality":quality,"restaurants_over_1000m":int((joined.distance_m>1000).sum()),"restaurants_over_2000m":int((joined.distance_m>2000).sum()),"restaurants_matched_partial_month_rows":int((joined.month_rows<60).sum()),"inspection_date_range":[str(joined.latest_inspection.min()),str(joined.latest_inspection.max())],"assigned_station_groups":len(ranked),"top_stations_by_summed_accessibility_proxy":ranked.head(10).to_dict(orient="records"),"formula":"station's reported entries / (straight-line distance meters + 50). Not restaurant footfall, demand, walk distance, wait time, price, rating or supervised target.","dataset_status":"official-source rebuild, not historical Kaggle replay"}
     return result,joined,ranked
 def fetch(directory):
-    d=Path(directory);d.mkdir(parents=True,exist_ok=True)
-    for name,url in URLS.items():
-        target=d/(name+".json")
-        if target.exists():raise FileExistsError(f"Refusing to overwrite snapshot {target}; choose new directory")
-        tmp=target.with_suffix(".part")
-        try:
-            subprocess.run(["curl","--fail","--silent","--show-error","--location","--max-time","300",url,"--output",str(tmp)],check=True)
-            read_array(tmp, MTA_QUERY["$limit"] if name=="mta" else RESTAURANT_QUERY["$limit"])
-            tmp.replace(target)
-        finally:tmp.unlink(missing_ok=True)
-    receipt={"retrieved_utc":datetime.now(timezone.utc).isoformat(),"urls":URLS,"sha256":{k:digest(d/(k+".json")) for k in URLS}}
-    (d/"source-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+    d=Path(directory)
+    if d.exists() or d.is_symlink():raise FileExistsError(f"Refusing to overwrite snapshot directory {d}; choose new directory")
+    d.parent.mkdir(parents=True,exist_ok=True)
+    # Fetch both responses, validate their schemas, and create the receipt
+    # in a temporary sibling. A failed request must not expose half a snapshot.
+    with TemporaryDirectory(prefix=".snapshot-",dir=d.parent) as temp:
+        stage=Path(temp)/"snapshot";stage.mkdir()
+        for name,url in URLS.items():
+            target=stage/(name+".json")
+            subprocess.run(["curl","--fail","--silent","--show-error","--location","--max-time","300",url,"--output",str(target)],check=True)
+            read_array(target,MTA_QUERY["$limit"] if name=="mta" else RESTAURANT_QUERY["$limit"])
+        load(stage)
+        receipt={"retrieved_utc":datetime.now(timezone.utc).isoformat(),"urls":URLS,"sha256":source_hashes(stage)}
+        (stage/"source-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+        verify_receipt(stage)
+        if d.exists() or d.is_symlink():raise FileExistsError(f"Snapshot target appeared during fetch: {d}")
+        stage.rename(d)
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("action",choices=["fetch","analyze"]);p.add_argument("--data-dir",type=Path,required=True);p.add_argument("--output-dir",type=Path);p.add_argument("--allow-unreceipted",action="store_true",help="allow local raw files without provenance receipt; mismatched receipts always fail")

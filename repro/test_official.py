@@ -61,4 +61,24 @@ class TestSourceChecks(unittest.TestCase):
             receipt["sha256"]=source_hashes(d);receipt["urls"]={}
             (d/"source-receipt.json").write_text(json.dumps(receipt))
             with self.assertRaisesRegex(ValueError,"query mismatch"):verify_receipt(d)
+    def test_failed_second_fetch_does_not_publish_partial_snapshot(self):
+        from .official_data import fetch
+        from unittest.mock import patch
+        import subprocess
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t)/"snapshot"
+            def download(args,**kwargs):
+                if "restaurants.json" in args[-1]:raise subprocess.CalledProcessError(22,args)
+                Path(args[-1]).write_text("[{}]")
+            with patch("repro.official_data.subprocess.run",side_effect=download):
+                with self.assertRaises(subprocess.CalledProcessError):fetch(d)
+            self.assertFalse(d.exists())
+            self.assertEqual(list(Path(t).iterdir()),[])
+    def test_existing_snapshot_refused_before_network(self):
+        from .official_data import fetch
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as t:
+            with patch("repro.official_data.subprocess.run") as run:
+                with self.assertRaises(FileExistsError):fetch(Path(t))
+                run.assert_not_called()
 if __name__=="__main__":unittest.main()
