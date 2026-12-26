@@ -29,4 +29,20 @@ class TestSourceChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"bad.json";p.write_text('[{"camis":null}]')
             with self.assertRaisesRegex(ValueError,"row 1.*camis"):read_array(p,500,{"camis"})
+    def test_exact_count_valid_and_invalid(self):
+        from .official_data import exact_count
+        self.assertEqual(exact_count("24673","month_rows"),24673)
+        for value in ("1.2","NaN","Infinity",-1,True,None):
+            with self.subTest(value=value),self.assertRaises(ValueError):exact_count(value,"count")
+        with self.assertRaises(ValueError):exact_count("61","month_rows",60)
+    def test_id_normalization(self):
+        from .official_data import canonical_id
+        self.assertEqual(canonical_id("00611","id"),canonical_id(611,"id"))
+        for value in ("",None,True,"6.1"," 611",1.5,"abc"):
+            with self.subTest(value=value),self.assertRaises(ValueError):canonical_id(value,"id")
+    def test_inspection_window(self):
+        from .official_data import inspection_timestamp
+        self.assertEqual(inspection_timestamp("2023-01-01T00:00:00.000").year,2023)
+        for value in ("2022-12-31","",None,"NaT","2023-01-01T00:00:00+00:00"):
+            with self.subTest(value=value),self.assertRaises(ValueError):inspection_timestamp(value)
 if __name__=="__main__":unittest.main()

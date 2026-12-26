@@ -1,6 +1,8 @@
 """Fetch and analyze two official Open Data sources, with no commercial ratings or live wait claims."""
 import argparse,hashlib,json,math,subprocess,urllib.parse
 from datetime import datetime,timezone
+from decimal import Decimal, InvalidOperation
+import re
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -35,6 +37,28 @@ def read_array(path,limit,required=()):
 MTA_REQUIRED=set(MTA_QUERY["$group"].split(","))|{"total_ridership","month_rows"}
 RESTAURANT_REQUIRED={"camis","dba","boro","latitude","longitude","latest_inspection"}
 
+def canonical_id(value,field):
+    if isinstance(value,bool) or not isinstance(value,(str,int)) or not re.fullmatch(r"[0-9]+",str(value)):
+        raise ValueError(f"invalid {field}")
+    # Normalize provider string and integer forms, including leading zeroes.
+    return str(int(value))
+
+def exact_count(value,field,maximum=None):
+    if isinstance(value,bool):raise ValueError(f"invalid {field}")
+    try: number=Decimal(str(value))
+    except (InvalidOperation,ValueError):raise ValueError(f"invalid {field}") from None
+    if not number.is_finite() or number<0 or number!=number.to_integral_value() or (maximum is not None and number>maximum):
+        raise ValueError(f"invalid {field}")
+    return int(number)
+
+def inspection_timestamp(value):
+    if not isinstance(value,str):raise ValueError("invalid latest_inspection")
+    try: value=datetime.fromisoformat(value)
+    except ValueError:raise ValueError("invalid latest_inspection") from None
+    if value.tzinfo is not None or value<datetime(2023,1,1):
+        raise ValueError("latest_inspection outside declared source query")
+    return value
+
 def load(directory):
     d=Path(directory)
     mta=read_array(d/"mta.json",MTA_QUERY["$limit"],MTA_REQUIRED)
@@ -47,12 +71,23 @@ def load(directory):
             frame[col]=pd.to_numeric(frame[col],errors="raise")
             if not np.isfinite(frame[col]).all():raise ValueError("nonfinite geocodes")
         if not (frame.latitude.between(40.49,40.92)&frame.longitude.between(-74.26,-73.70)).all():raise ValueError("coordinate outside declared NYC bounding box")
+    for frame,ident,title in ((mta,"station_complex_id","station_complex"),(rest,"camis","dba")):
+        frame[ident]=frame[ident].map(lambda value:canonical_id(value,ident))
+        if not frame[title].map(lambda value:isinstance(value,str) and bool(value.strip())).all():
+            raise ValueError(f"invalid {title}")
+    if not rest.boro.map(lambda value:isinstance(value,str) and bool(value.strip())).all():
+        raise ValueError("invalid boro")
     if mta.station_complex_id.duplicated().any() or mta[["latitude","longitude"]].duplicated().any():raise ValueError("ambiguous station ID or location, review source before computing nearest neighbor")
-    for col in ("total_ridership","month_rows"):mta[col]=pd.to_numeric(mta[col],errors="raise")
-    if not (np.isfinite(mta.total_ridership).all() and (mta.total_ridership>=0).all() and mta.month_rows.between(1,60).all() and (mta.month_rows%1==0).all()):raise ValueError("invalid ridership/month rows")
+    max_count=np.iinfo(np.int64).max
+    counts=[exact_count(value,"total_ridership",max_count) for value in mta.total_ridership]
+    if sum(counts)>max_count:raise ValueError("ridership total overflows int64")
+    mta["total_ridership"]=counts
+    months=[exact_count(value,"month_rows",60) for value in mta.month_rows]
+    if any(value<1 for value in months):raise ValueError("invalid month_rows")
+    mta["month_rows"]=months
     # One public inspection permit, not every individual inspection/violation or chain.
     # Source query groups rows by address/name/cuisine/geocode and last inspection.
-    latest=pd.to_datetime(rest.latest_inspection,errors="raise")
+    latest=pd.to_datetime(rest.latest_inspection.map(inspection_timestamp),errors="raise")
     rest=rest.assign(latest_ts=latest).sort_values(["camis","latest_ts"],ascending=[True,False])
     ties=rest[rest.latest_ts.eq(rest.groupby("camis").latest_ts.transform("max"))]
     ambiguous=set(ties.loc[ties.camis.duplicated(keep=False),"camis"])
