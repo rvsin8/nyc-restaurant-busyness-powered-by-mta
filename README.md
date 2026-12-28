@@ -17,3 +17,27 @@ The original results pictured below are retained as historical illustrations, no
 ![Archived station comparison](images/top_subway_results.png)
 
 The new analysis produces local permit-to-station and aggregated station CSVs from documented APIs. Raw source files and private or per-business artifacts are not bundled. There are no fabricated customer ratings, model labels or live waits.
+
+### Snapshot integrity
+
+A normal `fetch` creates a new snapshot directory only after both API responses
+pass validation and their query URLs, retrieval timestamp and SHA-256 digests
+are recorded. It refuses existing directories. `analyze` verifies the receipt
+before reading and checks the bytes again after loading. For a manually
+recovered source pair with no receipt, `--allow-unreceipted` permits analysis
+and explicitly records `source_receipt_verified: false`; a present mismatched
+receipt is never ignored. A receipt is an internal consistency check, not a
+provider-signed proof of provenance.
+
+Choose a new `--output-dir` each time. All three outputs appear together
+only after successful writing. Run the offline regression suite:
+
+```bash
+python -m unittest repro.test_official -v
+```
+
+The synthetic end-to-end fixture checks nearest-station distance and score
+against an independent same-longitude spherical calculation, duplicate
+inspection handling, receipt verification and failed-write cleanup. It is not
+new empirical restaurant or MTA data. The previously published aggregate
+snapshot remains unchanged.
