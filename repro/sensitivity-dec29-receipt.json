@@ -1,0 +1,11 @@
+{
+  "retrieved_utc": "2026-12-29T10:52:45.636365+00:00",
+  "urls": {
+    "mta": "https://data.ny.gov/resource/ak4z-sape.json?%24select=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude%2Csum%28ridership%29+as+total_ridership%2Ccount%28%2A%29+as+month_rows&%24where=month+%3E%3D+%272020-01-01T00%3A00%3A00%27+AND+month+%3C+%272025-01-01T00%3A00%3A00%27+AND+latitude+IS+NOT+NULL+AND+longitude+IS+NOT+NULL&%24group=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude&%24order=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude&%24limit=5000",
+    "restaurants": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=camis%2Cdba%2Cboro%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude%2Cmax%28inspection_date%29+as+latest_inspection&%24where=latitude+IS+NOT+NULL+AND+longitude+IS+NOT+NULL+AND+latitude+%3E%3D+40.49+AND+latitude+%3C%3D+40.92+AND+longitude+%3E%3D+-74.26+AND+longitude+%3C%3D+-73.70+AND+dba+IS+NOT+NULL+AND+camis+IS+NOT+NULL+AND+inspection_date+%3E%3D+%272023-01-01T00%3A00%3A00%27&%24group=camis%2Cdba%2Cboro%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude&%24order=camis%2Clatest_inspection+DESC%2Cdba%2Cboro%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude&%24limit=50000"
+  },
+  "sha256": {
+    "mta": "58b6adf01f241517f705024cbda92dccd46092cc0228dd43e5a7d5748ace7064",
+    "restaurants": "c88680a85e8b1019ae71ff92b45cc313d9a16b1a0474a6350bd8e5fb14bba0ee"
+  }
+}
