@@ -1,0 +1,434 @@
+{
+  "source_sha256": {
+    "mta": "58b6adf01f241517f705024cbda92dccd46092cc0228dd43e5a7d5748ace7064",
+    "restaurants": "c88680a85e8b1019ae71ff92b45cc313d9a16b1a0474a6350bd8e5fb14bba0ee"
+  },
+  "source_receipt_verified": true,
+  "provider_urls": {
+    "mta": "https://data.ny.gov/resource/ak4z-sape.json?%24select=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude%2Csum%28ridership%29+as+total_ridership%2Ccount%28%2A%29+as+month_rows&%24where=month+%3E%3D+%272020-01-01T00%3A00%3A00%27+AND+month+%3C+%272025-01-01T00%3A00%3A00%27+AND+latitude+IS+NOT+NULL+AND+longitude+IS+NOT+NULL&%24group=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude&%24order=station_complex_id%2Cstation_complex%2Clatitude%2Clongitude&%24limit=5000",
+    "restaurants": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=camis%2Cdba%2Cboro%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude%2Cmax%28inspection_date%29+as+latest_inspection&%24where=latitude+IS+NOT+NULL+AND+longitude+IS+NOT+NULL+AND+latitude+%3E%3D+40.49+AND+latitude+%3C%3D+40.92+AND+longitude+%3E%3D+-74.26+AND+longitude+%3C%3D+-73.70+AND+dba+IS+NOT+NULL+AND+camis+IS+NOT+NULL+AND+inspection_date+%3E%3D+%272023-01-01T00%3A00%3A00%27&%24group=camis%2Cdba%2Cboro%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude&%24order=camis%2Clatest_inspection+DESC%2Cdba%2Cboro%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude&%24limit=50000"
+  },
+  "ridership_period": "2020-01 through 2024-12 (as-published monthly estimates; not same-day/live)",
+  "quality": {
+    "source_restaurant_rows": 26624,
+    "ambiguous_latest_permits_excluded": 0
+  },
+  "independent_nearest_station_check": {
+    "matched_permits_checked": 26624,
+    "station_candidates_per_permit": 424,
+    "tie_tolerance_m": 1e-05,
+    "permits_with_tied_nearest_station": 0,
+    "max_absolute_distance_error_m": 1.2991563380637672e-09
+  },
+  "scenarios": {
+    "all_matched": {
+      "permits_retained": 26624,
+      "permits_excluded": 0,
+      "station_groups_retained": 420,
+      "top10_overlap_with_all_matched": 10,
+      "top10": [
+        {
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "permits": 281,
+          "total_proxy": 170426074.60854158
+        },
+        {
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "permits": 327,
+          "total_proxy": 143583758.7721825
+        },
+        {
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "permits": 1111,
+          "total_proxy": 113056168.78431158
+        },
+        {
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "permits": 233,
+          "total_proxy": 80057897.58958556
+        },
+        {
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "permits": 148,
+          "total_proxy": 59612684.53249607
+        },
+        {
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "permits": 206,
+          "total_proxy": 55821270.39853294
+        },
+        {
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "permits": 314,
+          "total_proxy": 54203766.20419313
+        },
+        {
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "permits": 151,
+          "total_proxy": 49851950.41891093
+        },
+        {
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "permits": 122,
+          "total_proxy": 48582207.64287134
+        },
+        {
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "permits": 233,
+          "total_proxy": 43757648.108016975
+        }
+      ]
+    },
+    "within_1000m": {
+      "permits_retained": 22975,
+      "permits_excluded": 3649,
+      "station_groups_retained": 420,
+      "top10_overlap_with_all_matched": 10,
+      "top10": [
+        {
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "permits": 281,
+          "total_proxy": 170426074.60854158
+        },
+        {
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "permits": 327,
+          "total_proxy": 143583758.7721825
+        },
+        {
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "permits": 481,
+          "total_proxy": 98616981.46969637
+        },
+        {
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "permits": 233,
+          "total_proxy": 80057897.58958556
+        },
+        {
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "permits": 148,
+          "total_proxy": 59612684.53249607
+        },
+        {
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "permits": 206,
+          "total_proxy": 55821270.39853294
+        },
+        {
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "permits": 314,
+          "total_proxy": 54203766.20419313
+        },
+        {
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "permits": 151,
+          "total_proxy": 49851950.41891093
+        },
+        {
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "permits": 122,
+          "total_proxy": 48582207.64287134
+        },
+        {
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "permits": 233,
+          "total_proxy": 43757648.108016975
+        }
+      ]
+    },
+    "within_2000m": {
+      "permits_retained": 24283,
+      "permits_excluded": 2341,
+      "station_groups_retained": 420,
+      "top10_overlap_with_all_matched": 10,
+      "top10": [
+        {
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "permits": 281,
+          "total_proxy": 170426074.60854158
+        },
+        {
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "permits": 327,
+          "total_proxy": 143583758.7721825
+        },
+        {
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "permits": 675,
+          "total_proxy": 105923849.56472446
+        },
+        {
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "permits": 233,
+          "total_proxy": 80057897.58958556
+        },
+        {
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "permits": 148,
+          "total_proxy": 59612684.53249607
+        },
+        {
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "permits": 206,
+          "total_proxy": 55821270.39853294
+        },
+        {
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "permits": 314,
+          "total_proxy": 54203766.20419313
+        },
+        {
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "permits": 151,
+          "total_proxy": 49851950.41891093
+        },
+        {
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "permits": 122,
+          "total_proxy": 48582207.64287134
+        },
+        {
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "permits": 233,
+          "total_proxy": 43757648.108016975
+        }
+      ]
+    },
+    "full_60_reported_rows": {
+      "permits_retained": 20992,
+      "permits_excluded": 5632,
+      "station_groups_retained": 275,
+      "top10_overlap_with_all_matched": 10,
+      "top10": [
+        {
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "permits": 281,
+          "total_proxy": 170426074.60854158
+        },
+        {
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "permits": 327,
+          "total_proxy": 143583758.7721825
+        },
+        {
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "permits": 1111,
+          "total_proxy": 113056168.78431158
+        },
+        {
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "permits": 233,
+          "total_proxy": 80057897.58958556
+        },
+        {
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "permits": 148,
+          "total_proxy": 59612684.53249607
+        },
+        {
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "permits": 206,
+          "total_proxy": 55821270.39853294
+        },
+        {
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "permits": 314,
+          "total_proxy": 54203766.20419313
+        },
+        {
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "permits": 151,
+          "total_proxy": 49851950.41891093
+        },
+        {
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "permits": 122,
+          "total_proxy": 48582207.64287134
+        },
+        {
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "permits": 233,
+          "total_proxy": 43757648.108016975
+        }
+      ]
+    },
+    "within_1000m_and_full_rows": {
+      "permits_retained": 17839,
+      "permits_excluded": 8785,
+      "station_groups_retained": 275,
+      "top10_overlap_with_all_matched": 10,
+      "top10": [
+        {
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "permits": 281,
+          "total_proxy": 170426074.60854158
+        },
+        {
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "permits": 327,
+          "total_proxy": 143583758.7721825
+        },
+        {
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "permits": 481,
+          "total_proxy": 98616981.46969637
+        },
+        {
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "permits": 233,
+          "total_proxy": 80057897.58958556
+        },
+        {
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "permits": 148,
+          "total_proxy": 59612684.53249607
+        },
+        {
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "permits": 206,
+          "total_proxy": 55821270.39853294
+        },
+        {
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "permits": 314,
+          "total_proxy": 54203766.20419313
+        },
+        {
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "permits": 151,
+          "total_proxy": 49851950.41891093
+        },
+        {
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "permits": 122,
+          "total_proxy": 48582207.64287134
+        },
+        {
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "permits": 233,
+          "total_proxy": 43757648.108016975
+        }
+      ]
+    },
+    "within_2000m_and_full_rows": {
+      "permits_retained": 18800,
+      "permits_excluded": 7824,
+      "station_groups_retained": 275,
+      "top10_overlap_with_all_matched": 10,
+      "top10": [
+        {
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "permits": 281,
+          "total_proxy": 170426074.60854158
+        },
+        {
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "permits": 327,
+          "total_proxy": 143583758.7721825
+        },
+        {
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "permits": 675,
+          "total_proxy": 105923849.56472446
+        },
+        {
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "permits": 233,
+          "total_proxy": 80057897.58958556
+        },
+        {
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "permits": 148,
+          "total_proxy": 59612684.53249607
+        },
+        {
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "permits": 206,
+          "total_proxy": 55821270.39853294
+        },
+        {
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "permits": 314,
+          "total_proxy": 54203766.20419313
+        },
+        {
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "permits": 151,
+          "total_proxy": 49851950.41891093
+        },
+        {
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "permits": 122,
+          "total_proxy": 48582207.64287134
+        },
+        {
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "permits": 233,
+          "total_proxy": 43757648.108016975
+        }
+      ]
+    }
+  },
+  "scope": "Same nearest assignments, no imputation or reassignment. 60 reported rows are a coverage proxy, not a guarantee of 60 distinct months. These are straight-line historical accessibility proxies, not observed visits, walkability, restaurant demand or recommendations."
+}

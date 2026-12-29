@@ -41,3 +41,23 @@ against an independent same-longitude spherical calculation, duplicate
 inspection handling, receipt verification and failed-write cleanup. It is not
 new empirical restaurant or MTA data. The previously published aggregate
 snapshot remains unchanged.
+
+## December 29: independent geography and coverage audit
+
+A separately fetched, receipt-verified official snapshot has 26,624 unambiguous
+inspection permits and 424 station groups. The new brute-force spherical
+geometry check compares every permit with every station, independently of
+BallTree. All 26,624 assignments matched; maximum reported distance discrepancy
+was about 1.3 × 10⁻⁹ m. No nearest-station ties were observed at a 10⁻⁵ m
+tolerance.
+
+The sensitivity study keeps the same nearest assignments and excludes distant
+permits, stations with fewer than 60 reported month rows, or both. All six
+scenarios kept the same top-ten station membership and the same first three
+in this snapshot: Times Square, Grand Central and Flushing–Main Street. The
+most restrictive scenario retains 17,839 permits. This checks the stability of
+the **historical accessibility proxy**, not restaurant demand or live crowds.
+
+See [the full sensitivity report](repro/SENSITIVITY_DEC29.md),
+[aggregate results](repro/sensitivity-dec29.json), and
+[the exact source receipt](repro/sensitivity-dec29-receipt.json).
