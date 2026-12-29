@@ -14,13 +14,13 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 
 ROOT = Path(__file__).resolve().parents[1]
-INK = "#17292e"
-MUTED = "#526467"
-PAPER = "#f6f2e9"
-RULE = "#bdc6bc"
-TEAL = "#1a6661"
-RUST = "#984c2a"
-LIGHT = "#dce5d9"
+INK = "#161e2a"
+MUTED = "#586579"
+PAPER = "#f8fafc"
+RULE = "#cdd5df"
+TEAL = "#174b9d"
+RUST = "#8a5200"
+LIGHT = "#e7eef9"
 WHITE = "#ffffff"
 STATIONS = {
     "611": "Times Square–42 St / Port Authority",
@@ -69,87 +69,103 @@ def line(ax, x1, x2, y, color=RULE, lw=0.7):
 
 
 def header(ax, width, number, title, deck):
-    ax.add_patch(Rectangle((0, 0), width, 12, color=TEAL, lw=0))
-    text(ax, 34, 39, "NEW YORK / TRANSIT & TABLE", 10, TEAL, "bold")
-    text(ax, width - 34, 39, number + "  /  29 DEC 2026", 9, MUTED, ha="right")
-    text(ax, 34, 85, title, 23, INK, "bold", fontfamily="DejaVu Serif")
-    text(ax, 34, 120, deck, 12, MUTED)
-    line(ax, 34, width - 34, 147, TEAL, 1.4)
+    ax.add_patch(Rectangle((0, 0), width, 150, color=INK, lw=0))
+    ax.add_patch(Rectangle((31, 24), 42, 34, color="#ffce55", lw=0))
+    text(ax, 52, 41, number, 12, INK, "bold", ha="center", fontfamily="DejaVu Sans Mono")
+    text(ax, 85, 41, "NYC ACCESSIBILITY STUDY", 10, WHITE, "bold")
+    text(ax, width - 34, 41, "29 DEC 2026  /  AGGREGATE", 9, "#d6e1ee", ha="right", fontfamily="DejaVu Sans Mono")
+    text(ax, 34, 87, title, 26, WHITE, "bold", fontfamily=["Inter", "DejaVu Sans"])
+    text(ax, 34, 123, deck, 12, "#d6e1ee")
 
 
 def footer(ax, width, y, title, body):
-    line(ax, 34, width - 34, y, TEAL, 1.4)
-    text(ax, 34, y + 29, title, 11, RUST, "bold")
-    text(ax, 34, y + 53, body, 10, MUTED)
+    line(ax, 34, width - 34, y, INK, 1.3)
+    text(ax, 34, y + 27, title, 10, RUST, "bold", fontfamily="DejaVu Sans Mono")
+    text(ax, 34, y + 50, body, 10, MUTED)
 
 
 def score_ledger(study):
-    fig, ax = paper(10.4, 8.1)
-    header(ax, 1040, "01", "Where subway access meets food permits",
-           "A receipt-verified historical proxy, ranked across station complexes.")
+    fig, ax = paper(10.4, 8.5)
+    header(ax, 1040, "01", "Subway access / food permits",
+           "Station rank schematic · historical proxy, not restaurant demand.")
     rows = study["scenarios"]["all_matched"]["top10"]
     assert len(rows) == 10 and {r["station_complex_id"] for r in rows} == set(STATIONS)
-    xbar, max_width = 430, 355
-    maximum = max(r["total_proxy"] for r in rows)
-    text(ax, 34, 181, "RANK  /  STATION COMPLEX", 10, MUTED, "bold")
+    # The rail connects rank positions, not geographic positions or actual lines.
+    ax.plot([55, 55], [233, 233 + 9 * 45], color=TEAL, lw=3, solid_capstyle="round")
+    xbar, max_width = 458, 348
+    scale = 180e6
+    text(ax, 35, 181, "RANK", 9, MUTED, "bold", fontfamily="DejaVu Sans Mono")
+    text(ax, 90, 181, "STATION COMPLEX", 10, MUTED, "bold")
     text(ax, xbar, 181, "SUMMED PROXY / MILLIONS", 10, MUTED, "bold")
     text(ax, 1006, 181, "PERMITS", 10, MUTED, "bold", ha="right")
+    for v in (0, 60, 120, 180):
+        x = xbar + v / 180 * max_width
+        text(ax, x, 204, str(v), 9, MUTED, ha="center", fontfamily="DejaVu Sans Mono")
+        ax.plot([x, x], [216, 657], color=RULE, lw=0.6)
     for i, row in enumerate(rows):
-        y = 221 + i * 45
-        if i == 2:
-            ax.add_patch(Rectangle((23, y - 22), 994, 44, color=LIGHT, lw=0))
-        color = TEAL if i < 3 else "#76908b"
-        text(ax, 35, y, f"{i+1:02d}", 11, TEAL, "bold")
-        text(ax, 77, y, STATIONS[row["station_complex_id"]], 11, INK,
+        y = 233 + i * 45
+        color = "#ffce55" if i == 2 else TEAL if i < 3 else "#ffffff"
+        ax.add_patch(Circle((55, y), 13, edgecolor=TEAL, facecolor=color, lw=1.7, zorder=3))
+        text(ax, 55, y, f"{i+1}", 9, WHITE if i < 2 else INK, "bold", ha="center",
+             fontfamily="DejaVu Sans Mono", zorder=4)
+        text(ax, 89, y, STATIONS[row["station_complex_id"]], 11, INK,
              "bold" if i < 3 else "normal")
-        width = row["total_proxy"] / maximum * max_width
-        ax.add_patch(Rectangle((xbar, y - 8), width, 16, color=color, lw=0))
+        width = row["total_proxy"] / scale * max_width
+        ax.plot([xbar, xbar + width], [y, y], color=TEAL if i < 3 else "#7f9ac5",
+                lw=2.5, solid_capstyle="round")
+        ax.add_patch(Circle((xbar + width, y), 6, edgecolor=TEAL,
+                            facecolor="#ffce55" if i == 2 else TEAL, lw=1))
         text(ax, xbar + width + 12, y, f'{row["total_proxy"]/1e6:.1f} M',
-             11, INK, "bold" if i < 3 else "normal")
-        text(ax, 1006, y, f'{row["permits"]:,}', 12, INK,
-             "bold" if i < 3 else "normal", ha="right")
-        line(ax, 34, 1006, y + 22)
-    text(ax, 35, 690, "26,624 permits linked to 424 candidate station groups; 420 with matches.", 11, INK)
-    text(ax, 35, 719, "Proxy = station entries ÷ (straight-line metres + 50), summed per complex.", 10, MUTED)
-    footer(ax, 1040, 747, "NOT LIVE DEMAND OR RESTAURANT WAIT TIMES",
-           "MTA reported entries, Jan 2020–Dec 2024; NYC inspection permits. Six-scenario audit.")
+             10, INK, "bold", fontfamily="DejaVu Sans Mono")
+        text(ax, 1006, y, f'{row["permits"]:,}', 11, INK, "bold" if i < 3 else "normal",
+             ha="right", fontfamily="DejaVu Sans Mono")
+        line(ax, 84, 1006, y + 22)
+    ax.add_patch(Rectangle((34, 695), 972, 60, facecolor=LIGHT, lw=0))
+    text(ax, 49, 714, "26,624 permits · 424 station candidates · 420 station groups with matches", 11, INK, "bold")
+    text(ax, 49, 738, "Rank schematic, not geography or an official subway map. Station labels abbreviated.", 10, MUTED)
+    footer(ax, 1040, 779, "NOT LIVE DEMAND OR RESTAURANT WAIT TIMES",
+           "Proxy = MTA reported entries (2020–24) ÷ (straight-line metres + 50), summed by complex.")
     return fig
 
 
 def stress_ledger(study):
-    fig, ax = paper(10.4, 6.9)
-    header(ax, 1040, "02", "The ranking held; coverage changed.",
-           "Same nearest assignments; only the inclusion filters change.")
+    fig, ax = paper(10.4, 7.2)
+    header(ax, 1040, "02", "Coverage changes. The top ten stay.",
+           "Same nearest-station assignments, different inclusion filters; schematic comparison order, not time.")
     base = study["scenarios"]["all_matched"]["permits_retained"]
-    xbar, totalw = 350, 360
-    text(ax, 35, 180, "INCLUSION RULE", 10, MUTED, "bold")
-    text(ax, xbar, 180, "PERMITS RETAINED", 10, MUTED, "bold")
-    text(ax, 1006, 180, "TOP 10 IN COMMON", 10, MUTED, "bold", ha="right")
+    xs = [100, 265, 430, 595, 760, 925]
+    text(ax, 34, 182, "ALL SIX FILTERS: TOP TEN STATION MEMBERSHIP", 10, MUTED, "bold")
+    ax.plot([xs[0], xs[-1]], [221, 221], color=TEAL, lw=4, solid_capstyle="round")
     for i, (key, label) in enumerate(SCENARIOS):
         row = study["scenarios"][key]
-        y = 222 + i * 45
-        color = TEAL if key == "all_matched" else RUST if key == "within_1000m_and_full_rows" else "#76908b"
-        text(ax, 35, y, label, 12, INK, "bold" if i in (0, 5) else "normal")
-        ax.add_patch(Rectangle((xbar, y - 10), totalw, 20, color=LIGHT, lw=0))
-        ax.add_patch(Rectangle((xbar, y - 10), row["permits_retained"] / base * totalw,
-                               20, color=color, lw=0))
-        text(ax, xbar + totalw + 12, y, f'{row["permits_retained"]:,}', 12, INK, "bold")
-        # Station-like marker is an original graphic, not an MTA route mark.
-        ax.add_patch(Circle((898, y), 9, facecolor=TEAL, edgecolor="none"))
-        text(ax, 1006, y, f'{row["top10_overlap_with_all_matched"]}/10', 12, INK, "bold", ha="right")
-        line(ax, 34, 1006, y + 22)
-    ax.add_patch(Rectangle((34, 500), 972, 96, facecolor="#e8dfc9", lw=0))
+        x = xs[i]
+        ax.add_patch(Circle((x, 221), 13, edgecolor=TEAL, facecolor="#ffce55" if i == 5 else WHITE, lw=2, zorder=3))
+        text(ax, x, 255, f'{row["top10_overlap_with_all_matched"]}/10', 11, TEAL, "bold",
+             ha="center", fontfamily="DejaVu Sans Mono")
+    text(ax, 34, 294, "PERMITS RETAINED PER FILTER", 10, MUTED, "bold")
+    for i, (key, label) in enumerate(SCENARIOS):
+        row = study["scenarios"][key]
+        x = xs[i]
+        ybase, bar_max = 480, 142
+        h = row["permits_retained"] / base * bar_max
+        color = "#ffce55" if i == 5 else TEAL
+        ax.add_patch(Rectangle((x - 33, ybase - bar_max), 66, bar_max, facecolor=LIGHT, lw=0))
+        ax.add_patch(Rectangle((x - 33, ybase - h), 66, h, facecolor=color, lw=0))
+        text(ax, x, ybase - h - 14, f'{row["permits_retained"]:,}', 10, INK,
+             "bold", ha="center", fontfamily="DejaVu Sans Mono")
+        text(ax, x, 506, label, 9, INK, "bold" if i == 5 else "normal", ha="center")
+    line(ax, 34, 1006, 480, INK, 1)
     smallest = study["scenarios"]["within_1000m_and_full_rows"]["permits_retained"]
     a, b = (next(r for r in study["scenarios"][k]["top10"] if r["station_complex_id"] == "447")
             for k in ("all_matched", "within_1000m_and_full_rows"))
-    text(ax, 50, 526, f"{base-smallest:,} permits excluded in the strictest scenario", 14, INK, "bold")
-    text(ax, 50, 554, f"Flushing–Main St: {a['permits']:,} → {b['permits']:,} permits; "
+    ax.add_patch(Rectangle((34, 549), 972, 94, facecolor="#fff3cf", lw=0))
+    text(ax, 49, 571, f"STRICTEST FILTER: {base-smallest:,} permits excluded", 13, INK, "bold")
+    text(ax, 49, 598, f"Flushing–Main St: {a['permits']:,} → {b['permits']:,} permits; "
          f"proxy {a['total_proxy']/1e6:.1f} M → {b['total_proxy']/1e6:.1f} M.", 11, INK)
-    text(ax, 50, 578, "It retained rank 3 in every documented scenario; not evidence of unchanged demand.", 10, RUST)
-    footer(ax, 1040, 622, "COVERAGE IS A MODELING CHOICE",
+    text(ax, 49, 623, "Rank 3 under all six rules; unchanged rank does not mean unchanged demand.", 10, RUST)
+    footer(ax, 1040, 658, "COVERAGE IS A MODELING CHOICE",
            "The ≥60-row rule counts reported month rows, not proof of complete service or restaurant visits.")
     return fig
-
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
