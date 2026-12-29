@@ -2,6 +2,16 @@
 
 As a New York commuter and food enthusiast, I wanted to explore how restaurant locations relate to subway access and reported station traffic. The original notebook paired Google Maps data with an MTA ridership export and calculated a deterministic accessibility score. It did **not** observe actual restaurant crowds or waits.
 
+## The transit-and-table ledger
+
+The December 29 study independently checked every nearest-station assignment and six inclusion rules. The following original vector figures use only its frozen aggregate outputs. No crowd estimates, restaurant rankings or live observations are implied.
+
+![Historical accessibility proxy, top ten station complexes with decimal proxy values and separate permit counts](images/turnstile-ledger-dec29.svg)
+
+![Six inclusion rules retain 26,624 down to 17,839 permits, with 10 of 10 top station complexes in common; Flushing remains third though its permits and proxy fall](images/turnstile-sensitivity-dec29.svg)
+
+[Read both figures as exact tables, reproduce the graphics, and inspect the previous chart](repro/FIGURES_DEC29.md).
+
 ## A reproducible public-data rebuild
 
 The original two Kaggle snapshots could not be recovered. Rather than invent ratings or scrape commercial map data, this revision queries official [MTA monthly station ridership](https://data.ny.gov/Transportation/MTA-Subway-Station-Monthly-Ridership-Beginning-Feb/ak4z-sape) and [NYC restaurant inspection records](https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j). An actual run linked 26,622 inspection permit records to 424 station complexes; 420 received matches. Times Sq–Port Authority led the summed proxy, followed by Grand Central and Flushing–Main St. Union Sq was eighth. That is not a recommendation of the best restaurants or shortest waits.
@@ -13,8 +23,12 @@ The original two Kaggle snapshots could not be recovered. Rather than invent rat
 
 The original results pictured below are retained as historical illustrations, not the new run. Their data snapshots were not recovered.
 
+<details><summary>Historical illustrations (original data unavailable)</summary>
+
 ![Archived accessibility heatmap](images/heat_map.png)
 ![Archived station comparison](images/top_subway_results.png)
+
+</details>
 
 The new analysis produces local permit-to-station and aggregated station CSVs from documented APIs. Raw source files and private or per-business artifacts are not bundled. There are no fabricated customer ratings, model labels or live waits.
 

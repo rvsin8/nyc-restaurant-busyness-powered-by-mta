@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="748.8pt" height="583.2pt" viewBox="0 0 748.8 583.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>turnstile-ledger-dec29</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>turnstile-ledger-dec29</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>NYC accessibility aggregate review</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 583.2 
+L 748.8 583.2 
+L 748.8 0 
+L 0 0 
+z
+" style="fill: #f6f2e9"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 0 0 
+L 748.8 0 
+L 748.8 8.64 
+L 0 8.64 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #1a6661"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 309.6 153.36 
+L 565.2 153.36 
+L 565.2 164.88 
+L 309.6 164.88 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #1a6661"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 309.6 185.76 
+L 524.942686 185.76 
+L 524.942686 197.28 
+L 309.6 197.28 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #1a6661"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 16.56 208.08 
+L 732.24 208.08 
+L 732.24 239.76 
+L 16.56 239.76 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #dce5d9"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 309.6 218.16 
+L 479.158307 218.16 
+L 479.158307 229.68 
+L 309.6 229.68 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #1a6661"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 309.6 250.56 
+L 429.668474 250.56 
+L 429.668474 262.08 
+L 309.6 262.08 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #76908b"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 309.6 282.96 
+L 399.005346 282.96 
+L 399.005346 294.48 
+L 309.6 294.48 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #76908b"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 309.6 315.36 
+L 393.319095 315.36 
+L 393.319095 326.88 
+L 309.6 326.88 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #76908b"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 309.6 347.76 
+L 390.89321 347.76 
+L 390.89321 359.28 
+L 309.6 359.28 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #76908b"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 309.6 380.16 
+L 384.366485 380.16 
+L 384.366485 391.68 
+L 309.6 391.68 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #76908b"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 309.6 412.56 
+L 382.462162 412.56 
+L 382.462162 424.08 
+L 309.6 424.08 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #76908b"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 309.6 444.96 
+L 375.22643 444.96 
+L 375.22643 456.48 
+L 309.6 456.48 
+z
+" clip-path="url(#p326254bf8b)" style="fill: #76908b"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 24.48 105.84 
+L 724.32 105.84 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #1a6661; stroke-width: 1.4"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 24.48 174.96 
+L 724.32 174.96 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 24.48 207.36 
+L 724.32 207.36 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 24.48 239.76 
+L 724.32 239.76 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 24.48 272.16 
+L 724.32 272.16 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 24.48 304.56 
+L 724.32 304.56 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 24.48 336.96 
+L 724.32 336.96 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 24.48 369.36 
+L 724.32 369.36 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 24.48 401.76 
+L 724.32 401.76 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 24.48 434.16 
+L 724.32 434.16 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 24.48 466.56 
+L 724.32 466.56 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #bdc6bc; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 24.48 537.84 
+L 724.32 537.84 
+" clip-path="url(#p326254bf8b)" style="fill: none; stroke: #1a6661; stroke-width: 1.4"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="24.48" y="30.839375" transform="rotate(-0 24.48 30.839375)">NEW YORK / TRANSIT &amp; TABLE</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #526467" x="724.32" y="30.563438" transform="rotate(-0 724.32 30.563438)">01  /  29 DEC 2026</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Serif'; text-anchor: start; fill: #17292e" x="24.48" y="67.383047" transform="rotate(-0 24.48 67.383047)">Where subway access meets food permits</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526467" x="24.48" y="89.71125" transform="rotate(-0 24.48 89.71125)">A receipt-verified historical proxy, ranked across station complexes.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526467" x="24.48" y="133.079375" transform="rotate(-0 24.48 133.079375)">RANK  /  STATION COMPLEX</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526467" x="309.6" y="133.079375" transform="rotate(-0 309.6 133.079375)">SUMMED PROXY / MILLIONS</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #526467" x="724.32" y="133.079375" transform="rotate(-0 724.32 133.079375)">PERMITS</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="162.155312" transform="rotate(-0 25.2 162.155312)">01</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="162.112344" transform="rotate(-0 55.44 162.112344)">Times Square–42 St / Port Authority</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="573.84" y="162.155312" transform="rotate(-0 573.84 162.155312)">170.4 M</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="162.43125" transform="rotate(-0 724.32 162.43125)">281</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="194.555312" transform="rotate(-0 25.2 194.555312)">02</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="194.555312" transform="rotate(-0 55.44 194.555312)">Grand Central–42 St</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="533.582686" y="194.555312" transform="rotate(-0 533.582686 194.555312)">143.6 M</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="194.83125" transform="rotate(-0 724.32 194.83125)">327</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="226.955312" transform="rotate(-0 25.2 226.955312)">03</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="226.912344" transform="rotate(-0 55.44 226.912344)">Flushing–Main St</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="487.798307" y="226.955312" transform="rotate(-0 487.798307 226.955312)">113.1 M</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="227.23125" transform="rotate(-0 724.32 227.23125)">1,111</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="259.355312" transform="rotate(-0 25.2 259.355312)">04</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="259.355312" transform="rotate(-0 55.44 259.355312)">34 St–Herald Sq</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="438.308474" y="259.355312" transform="rotate(-0 438.308474 259.355312)">80.1 M</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="259.63125" transform="rotate(-0 724.32 259.63125)">233</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="291.755312" transform="rotate(-0 25.2 291.755312)">05</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="291.755312" transform="rotate(-0 55.44 291.755312)">34 St–Penn Station (1, 2, 3)</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="407.645346" y="291.755312" transform="rotate(-0 407.645346 291.755312)">59.6 M</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="292.03125" transform="rotate(-0 724.32 292.03125)">148</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="324.155312" transform="rotate(-0 25.2 324.155312)">06</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="324.155312" transform="rotate(-0 55.44 324.155312)">34 St–Penn Station (A, C, E)</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="401.959095" y="324.155312" transform="rotate(-0 401.959095 324.155312)">55.8 M</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="324.43125" transform="rotate(-0 724.32 324.43125)">206</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="356.555312" transform="rotate(-0 25.2 356.555312)">07</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="356.555312" transform="rotate(-0 55.44 356.555312)">Lexington Av / 51–53 Sts</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="399.53321" y="356.555312" transform="rotate(-0 399.53321 356.555312)">54.2 M</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="356.83125" transform="rotate(-0 724.32 356.83125)">314</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="388.955312" transform="rotate(-0 25.2 388.955312)">08</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="388.955312" transform="rotate(-0 55.44 388.955312)">14 St–Union Sq</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="393.006485" y="388.955312" transform="rotate(-0 393.006485 388.955312)">49.9 M</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="389.23125" transform="rotate(-0 724.32 389.23125)">151</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="421.355312" transform="rotate(-0 25.2 421.355312)">09</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="421.355312" transform="rotate(-0 55.44 421.355312)">Fulton St</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="391.102162" y="421.355312" transform="rotate(-0 391.102162 421.355312)">48.6 M</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="421.63125" transform="rotate(-0 724.32 421.63125)">122</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1a6661" x="25.2" y="453.755312" transform="rotate(-0 25.2 453.755312)">10</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="55.44" y="453.755312" transform="rotate(-0 55.44 453.755312)">42 St–Bryant Pk / 5 Av</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="383.86643" y="453.755312" transform="rotate(-0 383.86643 453.755312)">43.8 M</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #17292e" x="724.32" y="454.03125" transform="rotate(-0 724.32 454.03125)">233</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17292e" x="25.2" y="499.835312" transform="rotate(-0 25.2 499.835312)">26,624 permits linked to 424 candidate station groups; 420 with matches.</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526467" x="25.2" y="520.439375" transform="rotate(-0 25.2 520.439375)">Proxy = station entries ÷ (straight-line metres + 50), summed per complex.</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #984c2a" x="24.48" y="561.755312" transform="rotate(-0 24.48 561.755312)">NOT LIVE DEMAND OR RESTAURANT WAIT TIMES</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526467" x="24.48" y="578.759375" transform="rotate(-0 24.48 578.759375)">MTA reported entries, Jan 2020–Dec 2024; NYC inspection permits. Six-scenario audit.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p326254bf8b">
+   <rect x="0" y="0" width="748.8" height="583.2"/>
+  </clipPath>
+ </defs>
+</svg>
