@@ -75,3 +75,7 @@ the **historical accessibility proxy**, not restaurant demand or live crowds.
 See [the full sensitivity report](repro/SENSITIVITY_DEC29.md),
 [aggregate results](repro/sensitivity-dec29.json), and
 [the exact source receipt](repro/sensitivity-dec29-receipt.json).
+
+## Definition sensitivity: what the ranking cannot establish
+
+A second frozen study (same exact data and assignments, not new observations) tests eight predetermined scoring definitions. Four distance-offset variants retain the same top-ten membership, but at +1,000 m Grand Central and Flushing exchange places. Changing the definition matters more: Flushing is first by permit count, third by the original summed proxy, and 37th by mean permit score. A stable result under inclusion filters therefore does not imply a unique or validated ranking. [Read the frozen protocol, all findings and the aggregate rankings](repro/HEURISTIC_RESULTS_DEC29.md).
