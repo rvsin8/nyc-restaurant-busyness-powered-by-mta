@@ -1,5 +1,5 @@
 """Fetch and analyze two official Open Data sources, with no commercial ratings or live wait claims."""
-import argparse,hashlib,json,math,subprocess,urllib.parse
+import argparse,hashlib,json,subprocess,urllib.parse
 from datetime import datetime,timezone
 from decimal import Decimal, InvalidOperation
 import re
