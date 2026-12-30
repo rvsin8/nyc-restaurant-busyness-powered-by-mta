@@ -1,0 +1,597 @@
+{
+  "source_sha256": {
+    "mta": "58b6adf01f241517f705024cbda92dccd46092cc0228dd43e5a7d5748ace7064",
+    "restaurants": "c88680a85e8b1019ae71ff92b45cc313d9a16b1a0474a6350bd8e5fb14bba0ee"
+  },
+  "source_receipt_verified": true,
+  "baseline_top10_reproduced": true,
+  "matched_permits": 26624,
+  "assigned_station_groups": 420,
+  "scenarios": {
+    "baseline_50": {
+      "unit": "reported entries / metre summed over permits",
+      "top10_overlap": 10,
+      "top3_overlap": 3,
+      "baseline_top3_new_ranks": {
+        "611": 1,
+        "610": 2,
+        "447": 3
+      },
+      "spearman_resolved_ranks": 1.0,
+      "top10": [
+        {
+          "rank": 1,
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "score": 170426074.60854158
+        },
+        {
+          "rank": 2,
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "score": 143583758.7721825
+        },
+        {
+          "rank": 3,
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "score": 113056168.78431158
+        },
+        {
+          "rank": 4,
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "score": 80057897.58958556
+        },
+        {
+          "rank": 5,
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "score": 59612684.53249607
+        },
+        {
+          "rank": 6,
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "score": 55821270.39853294
+        },
+        {
+          "rank": 7,
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "score": 54203766.20419313
+        },
+        {
+          "rank": 8,
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "score": 49851950.41891093
+        },
+        {
+          "rank": 9,
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "score": 48582207.64287134
+        },
+        {
+          "rank": 10,
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "score": 43757648.10801697
+        }
+      ]
+    },
+    "offset_10": {
+      "unit": "reported entries / metre summed over permits",
+      "top10_overlap": 10,
+      "top3_overlap": 3,
+      "baseline_top3_new_ranks": {
+        "611": 1,
+        "610": 2,
+        "447": 3
+      },
+      "spearman_resolved_ranks": 0.9947118261927302,
+      "top10": [
+        {
+          "rank": 1,
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "score": 210637249.66616622
+        },
+        {
+          "rank": 2,
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "score": 205796203.9570651
+        },
+        {
+          "rank": 3,
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "score": 140525082.9751254
+        },
+        {
+          "rank": 4,
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "score": 96630772.82524793
+        },
+        {
+          "rank": 5,
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "score": 87546694.48914993
+        },
+        {
+          "rank": 6,
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "score": 83127292.91765597
+        },
+        {
+          "rank": 7,
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "score": 69023422.92461446
+        },
+        {
+          "rank": 8,
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "score": 68399406.56406438
+        },
+        {
+          "rank": 9,
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "score": 60387789.76652407
+        },
+        {
+          "rank": 10,
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "score": 55637356.43888417
+        }
+      ]
+    },
+    "offset_250": {
+      "unit": "reported entries / metre summed over permits",
+      "top10_overlap": 10,
+      "top3_overlap": 3,
+      "baseline_top3_new_ranks": {
+        "611": 1,
+        "610": 2,
+        "447": 3
+      },
+      "spearman_resolved_ranks": 0.9954225526059833,
+      "top10": [
+        {
+          "rank": 1,
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "score": 94175116.90612482
+        },
+        {
+          "rank": 2,
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "score": 74013538.37866364
+        },
+        {
+          "rank": 3,
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "score": 65551700.28275236
+        },
+        {
+          "rank": 4,
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "score": 45884014.43978216
+        },
+        {
+          "rank": 5,
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "score": 29177296.09106456
+        },
+        {
+          "rank": 6,
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "score": 28833408.652819004
+        },
+        {
+          "rank": 7,
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "score": 27598572.1463591
+        },
+        {
+          "rank": 8,
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "score": 24878466.362527248
+        },
+        {
+          "rank": 9,
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "score": 22469762.030879803
+        },
+        {
+          "rank": 10,
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "score": 21598759.833332915
+        }
+      ]
+    },
+    "offset_1000": {
+      "unit": "reported entries / metre summed over permits",
+      "top10_overlap": 10,
+      "top3_overlap": 3,
+      "baseline_top3_new_ranks": {
+        "611": 1,
+        "610": 3,
+        "447": 2
+      },
+      "spearman_resolved_ranks": 0.9871753403201994,
+      "top10": [
+        {
+          "rank": 1,
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "score": 36985351.98825838
+        },
+        {
+          "rank": 2,
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "score": 30604578.647115618
+        },
+        {
+          "rank": 3,
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "score": 29053933.30070038
+        },
+        {
+          "rank": 4,
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "score": 18046706.558087066
+        },
+        {
+          "rank": 5,
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "score": 11314028.803176442
+        },
+        {
+          "rank": 6,
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "score": 11035536.134761475
+        },
+        {
+          "rank": 7,
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "score": 10566550.637199922
+        },
+        {
+          "rank": 8,
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "score": 8284718.667191676
+        },
+        {
+          "rank": 9,
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "score": 8074897.407187714
+        },
+        {
+          "rank": 10,
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "score": 7353332.087420887
+        }
+      ]
+    },
+    "count_only": {
+      "unit": "assigned permits",
+      "top10_overlap": 4,
+      "top3_overlap": 1,
+      "baseline_top3_new_ranks": {
+        "611": 8,
+        "610": 4,
+        "447": 1
+      },
+      "spearman_resolved_ranks": 0.8637898012055462,
+      "top10": [
+        {
+          "rank": 1,
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "score": 1111
+        },
+        {
+          "rank": 2,
+          "station_complex_id": "39",
+          "station_complex": "Bay Ridge-95 St (R)",
+          "score": 942
+        },
+        {
+          "rank": 3,
+          "station_complex_id": "254",
+          "station_complex": "Jamaica-179 St (F)",
+          "score": 595
+        },
+        {
+          "rank": 4,
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "score": 327
+        },
+        {
+          "rank": 5,
+          "station_complex_id": "162",
+          "station_complex": "50 St (C,E)",
+          "score": 318
+        },
+        {
+          "rank": 6,
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "score": 314
+        },
+        {
+          "rank": 7,
+          "station_complex_id": "119",
+          "station_complex": "1 Av (L)",
+          "score": 285
+        },
+        {
+          "rank": 8,
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "score": 281
+        },
+        {
+          "rank": 9,
+          "station_complex_id": "120",
+          "station_complex": "Bedford Av (L)",
+          "score": 278
+        },
+        {
+          "rank": 10,
+          "station_complex_id": "232",
+          "station_complex": "2 Av (F)",
+          "score": 257
+        }
+      ]
+    },
+    "entries_only": {
+      "unit": "reported station entries",
+      "top10_overlap": 8,
+      "top3_overlap": 2,
+      "baseline_top3_new_ranks": {
+        "611": 1,
+        "610": 2,
+        "447": 10
+      },
+      "spearman_resolved_ranks": 0.9286937972599456,
+      "top10": [
+        {
+          "rank": 1,
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "score": 166361750
+        },
+        {
+          "rank": 2,
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "score": 113143976
+        },
+        {
+          "rank": 3,
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "score": 96492157
+        },
+        {
+          "rank": 4,
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "score": 85760098
+        },
+        {
+          "rank": 5,
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "score": 69990001
+        },
+        {
+          "rank": 6,
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "score": 66691741
+        },
+        {
+          "rank": 7,
+          "station_complex_id": "614",
+          "station_complex": "59 St-Columbus Circle (1,A,C,B,D)",
+          "score": 62862698
+        },
+        {
+          "rank": 8,
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "score": 61225029
+        },
+        {
+          "rank": 9,
+          "station_complex_id": "616",
+          "station_complex": "Jackson Hts-Roosevelt Av/74 St-Broadway (7,E,F,M,R)",
+          "score": 57633904
+        },
+        {
+          "rank": 10,
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "score": 55982724
+        }
+      ]
+    },
+    "distance_only": {
+      "unit": "inverse metres summed over permits",
+      "top10_overlap": 6,
+      "top3_overlap": 2,
+      "baseline_top3_new_ranks": {
+        "611": 4,
+        "610": 2,
+        "447": 1
+      },
+      "spearman_resolved_ranks": 0.9352158620918648,
+      "top10": [
+        {
+          "rank": 1,
+          "station_complex_id": "447",
+          "station_complex": "Flushing-Main St (7)",
+          "score": 2.019483167419856
+        },
+        {
+          "rank": 2,
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "score": 1.2690358236322055
+        },
+        {
+          "rank": 3,
+          "station_complex_id": "612",
+          "station_complex": "Lexington Av/51-53 Sts (6,E,F)",
+          "score": 1.1967714895184813
+        },
+        {
+          "rank": 4,
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "score": 1.0244306435135575
+        },
+        {
+          "rank": 5,
+          "station_complex_id": "609",
+          "station_complex": "42 St-Bryant Pk/5 Av (7,B,D,F,M)",
+          "score": 1.0209335550487393
+        },
+        {
+          "rank": 6,
+          "station_complex_id": "625",
+          "station_complex": "Delancey St-Essex St (F,M,J,Z)",
+          "score": 0.9982576560894049
+        },
+        {
+          "rank": 7,
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "score": 0.9736652722940494
+        },
+        {
+          "rank": 8,
+          "station_complex_id": "162",
+          "station_complex": "50 St (C,E)",
+          "score": 0.9513312503634995
+        },
+        {
+          "rank": 9,
+          "station_complex_id": "323",
+          "station_complex": "Christopher St-Stonewall (1)",
+          "score": 0.9263475491350672
+        },
+        {
+          "rank": 10,
+          "station_complex_id": "13",
+          "station_complex": "28 St (R,W)",
+          "score": 0.9068558575183577
+        }
+      ]
+    },
+    "mean_permit_score": {
+      "unit": "reported entries / metre per permit",
+      "top10_overlap": 7,
+      "top3_overlap": 2,
+      "baseline_top3_new_ranks": {
+        "611": 1,
+        "610": 2,
+        "447": 37
+      },
+      "spearman_resolved_ranks": 0.9045883804006015,
+      "top10": [
+        {
+          "rank": 1,
+          "station_complex_id": "611",
+          "station_complex": "Times Sq-42 St/Port Authority Bus Terminal (1,2,3,7,A,C,E,N,Q,R,W,S)",
+          "score": 606498.4861513935
+        },
+        {
+          "rank": 2,
+          "station_complex_id": "610",
+          "station_complex": "Grand Central-42 St (4,5,6,7,S)",
+          "score": 439094.0635234939
+        },
+        {
+          "rank": 3,
+          "station_complex_id": "318",
+          "station_complex": "34 St-Penn Station (1,2,3)",
+          "score": 402788.4090033518
+        },
+        {
+          "rank": 4,
+          "station_complex_id": "628",
+          "station_complex": "Fulton St (2,3,4,5,A,C,J,Z)",
+          "score": 398214.81674484705
+        },
+        {
+          "rank": 5,
+          "station_complex_id": "624",
+          "station_complex": "Chambers St/WTC/Park Place/Cortlandt St (2,3,A,C,E,R,W)",
+          "score": 357222.75744964834
+        },
+        {
+          "rank": 6,
+          "station_complex_id": "607",
+          "station_complex": "34 St-Herald Sq (B,D,F,M,N,Q,R,W)",
+          "score": 343596.12699392944
+        },
+        {
+          "rank": 7,
+          "station_complex_id": "602",
+          "station_complex": "14 St-Union Sq (4,5,6,L,N,Q,R,W)",
+          "score": 330145.36701265513
+        },
+        {
+          "rank": 8,
+          "station_complex_id": "616",
+          "station_complex": "Jackson Hts-Roosevelt Av/74 St-Broadway (7,E,F,M,R)",
+          "score": 298037.0232195829
+        },
+        {
+          "rank": 9,
+          "station_complex_id": "614",
+          "station_complex": "59 St-Columbus Circle (1,A,C,B,D)",
+          "score": 278867.25005394925
+        },
+        {
+          "rank": 10,
+          "station_complex_id": "164",
+          "station_complex": "34 St-Penn Station (A,C,E)",
+          "score": 270977.0407695774
+        }
+      ]
+    }
+  },
+  "scope": "Definition sensitivity only: no observations of demand, crowds, walking access, wait times, business quality, or causal outcomes. No parameter fitting."
+}
